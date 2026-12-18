@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Navtorio – sprint orienteering in real towns</title>
+<meta name="description" content="Navtorio turns real places into sprint orienteering maps and builds the town around you in 3D. Read the map, choose your route, race the clock or your friends.">
+<meta property="og:title" content="Navtorio – sprint orienteering in real towns">
+<meta property="og:description" content="Read the map, choose your route, race from control to control. 90+ real towns, multi-level maps, a daily course and races with friends.">
+<meta property="og:image" content="img/control.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1c2130">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="#">
+    <svg class="flag" viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" fill="#fff"/><path d="M20 0V20H0Z" fill="#f08a24"/></svg>
+    Navtorio
+  </a>
+  <nav>
+    <a href="#features"><span class="en">Features</span><span class="sv">Funktioner</span></a>
+    <a href="#maps"><span class="en">Maps</span><span class="sv">Kartor</span></a>
+    <a href="#how"><span class="en">How to play</span><span class="sv">Så spelar du</span></a>
+    <button id="lang" type="button" aria-label="Byt språk / change language"><span class="en">SV</span><span class="sv">EN</span></button>
+  </nav>
+</header>
+
+<section class="hero">
+  <img class="hero-bg" src="img/control.jpg" alt="">
+  <div class="hero-shade"></div>
+  <svg class="course" viewBox="0 0 600 400" aria-hidden="true">
+    <path d="M70 330 L105 270 L140 330 Z"/>
+    <line x1="120" y1="290" x2="232" y2="182"/>
+    <circle cx="250" cy="165" r="24"/>
+    <line x1="273" y1="160" x2="398" y2="128"/>
+    <circle cx="420" cy="122" r="24"/>
+    <line x1="430" y1="144" x2="482" y2="250"/>
+    <circle cx="492" cy="272" r="18"/><circle cx="492" cy="272" r="27"/>
+  </svg>
+  <div class="hero-text">
+    <h1>Navtorio</h1>
+    <p class="tag">
+      <span class="en">Sprint orienteering in real towns.</span>
+      <span class="sv">Sprintorientering i riktiga städer.</span>
+    </p>
+    <p class="lead">
+      <span class="en">Read the map, pick your way between the houses and race from control to control against the clock – or your friends.</span>
+      <span class="sv">Läs kartan, välj väg mellan husen och spring från kontroll till kontroll mot klockan – eller mot kompisarna.</span>
+    </p>
+    <div class="cta">
+      <a class="btn gold" id="store" href="#get">
+        <span class="en">Coming to iPhone &amp; iPad</span><span class="sv">Kommer till iPhone &amp; iPad</span>
+      </a>
+      <a class="btn ghost" href="#features"><span class="en">See what it is</span><span class="sv">Se vad det är</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="features" class="wrap">
+  <h2><span class="en">The map is your only help</span><span class="sv">Kartan är din enda hjälp</span></h2>
+  <div class="grid">
+    <article>
+      <h3><span class="en">Real places</span><span class="sv">Riktiga platser</span></h3>
+      <p><span class="en">Gamla stan, Visby, Bergen, Venice, Shibuya and 90+ more, drawn to the sprint standard ISSprOM with alleys, stairs, walls and out-of-bounds areas.</span>
+         <span class="sv">Gamla stan, Visby, Bergen, Venedig, Shibuya och 90+ till, ritade enligt sprintnormen ISSprOM med gränder, trappor, murar och förbjudna områden.</span></p>
+    </article>
+    <article>
+      <h3><span class="en">Route choice that matters</span><span class="sv">Vägval som avgör</span></h3>
+      <p><span class="en">Every leg is set to have more than one sensible way. After the finish you see where you lost time.</span>
+         <span class="sv">Varje sträcka läggs för att ha mer än ett rimligt alternativ. Efter målgång ser du var du tappade tid.</span></p>
+    </article>
+    <article>
+      <h3><span class="en">Multi-level maps</span><span class="sv">Flera nivåer</span></h3>
+      <p><span class="en">Courses over footbridges, decks and through underpasses – up the stairs and out the other side.</span>
+         <span class="sv">Banor över gångbroar, däck och genom gångtunnlar – upp för trappan och ut på andra sidan.</span></p>
+    </article>
+    <article>
+      <h3><span class="en">Daily course</span><span class="sv">Dagens bana</span></h3>
+      <p><span class="en">The same course for everyone, every day. Medals, weekly missions, ranks and prize chests to open.</span>
+         <span class="sv">Samma bana för alla, varje dag. Medaljer, veckouppdrag, rang och priskistor att öppna.</span></p>
+    </article>
+    <article>
+      <h3><span class="en">Play with friends</span><span class="sv">Spela med kompisar</span></h3>
+      <p><span class="en">Create a race and share the code. Works on the same Wi-Fi or over the internet.</span>
+         <span class="sv">Skapa ett lopp och dela koden. Fungerar på samma wifi eller över internet.</span></p>
+    </article>
+    <article>
+      <h3><span class="en">Your own place</span><span class="sv">Egen plats</span></h3>
+      <p><span class="en">Search for any town – the game finds the hardest sprint area nearby and makes a map of it.</span>
+         <span class="sv">Sök fram vilken stad som helst – spelet hittar den svåraste sprintrutan i närheten och gör en karta av den.</span></p>
+    </article>
+  </div>
+</section>
+
+<section class="shots wrap">
+  <figure class="wide"><img src="img/gallery.jpg" alt="The map gallery in Navtorio" loading="lazy">
+    <figcaption><span class="en">Pick a town – every map is a real place.</span><span class="sv">Välj en stad – varje karta är en verklig plats.</span></figcaption></figure>
+  <figure><img src="img/runners.jpg" alt="Racing computer runners through a town" loading="lazy">
+    <figcaption><span class="en">Race computer runners, a ghost of your best, or friends.</span><span class="sv">Spring mot datorlöpare, ett spöke av ditt rekord eller kompisar.</span></figcaption></figure>
+</section>
+
+<section id="maps" class="wrap">
+  <h2><span class="en">90+ towns to run</span><span class="sv">90+ städer att springa i</span></h2>
+  <div class="maps">
+    <figure><img src="img/map-gamla-stan.jpg" alt="" loading="lazy"><figcaption>Gamla stan</figcaption></figure>
+    <figure><img src="img/map-visby.jpg" alt="" loading="lazy"><figcaption>Visby</figcaption></figure>
+    <figure><img src="img/map-bergen.jpg" alt="" loading="lazy"><figcaption>Bergen</figcaption></figure>
+    <figure><img src="img/map-venice.jpg" alt="" loading="lazy"><figcaption><span class="en">Venice</span><span class="sv">Venedig</span></figcaption></figure>
+    <figure><img src="img/map-barbican.jpg" alt="" loading="lazy"><figcaption>Barbican</figcaption></figure>
+    <figure><img src="img/map-siena.jpg" alt="" loading="lazy"><figcaption>Siena</figcaption></figure>
+    <figure><img src="img/map-shibuya.jpg" alt="" loading="lazy"><figcaption>Shibuya</figcaption></figure>
+    <figure><img src="img/map-solothurn.jpg" alt="" loading="lazy"><figcaption>Solothurn</figcaption></figure>
+  </div>
+</section>
+
+<section id="how" class="wrap">
+  <h2><span class="en">How to play</span><span class="sv">Så spelar du</span></h2>
+  <ol class="steps">
+    <li><b>1</b><span class="en">Choose a town and a course. Short, long, easy or very hard.</span><span class="sv">Välj stad och bana. Kort, lång, lätt eller mycket svår.</span></li>
+    <li><b>2</b><span class="en">Open the map, plan the leg, then run. The streets look like the map – if you read it right.</span><span class="sv">Öppna kartan, planera sträckan och spring. Gatorna ser ut som kartan – om du läser rätt.</span></li>
+    <li><b>3</b><span class="en">Punch every control in order. See your splits, your route and where you lost time.</span><span class="sv">Stämpla kontrollerna i ordning. Se dina sträcktider, din väg och var du tappade tid.</span></li>
+  </ol>
+</section>
+
+<section id="get" class="get">
+  <h2><span class="en">No accounts. No ads. No in-app purchases.</span><span class="sv">Inga konton. Ingen reklam. Inga köp i appen.</span></h2>
+  <p><span class="en">In English and Swedish. Coming soon to the App Store.</span><span class="sv">På engelska och svenska. Kommer snart till App Store.</span></p>
+</section>
+
+<footer class="wrap foot">
+  <a href="privacy.html"><span class="en">Privacy policy</span><span class="sv">Integritetspolicy</span></a>
+  <a href="mailto:KONTAKT@EXEMPEL.SE"><span class="en">Contact</span><span class="sv">Kontakt</span></a>
+  <span>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors</span>
+  <span>© 2026 Navtorio</span>
+</footer>
+
+<script>
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem('lang'); } catch (e) {}
+    var lang = saved || ((navigator.language || '').toLowerCase().indexOf('sv') === 0 ? 'sv' : 'en');
+    document.documentElement.lang = lang;
+    document.getElementById('lang').addEventListener('click', function () {
+      lang = lang === 'sv' ? 'en' : 'sv';
+      document.documentElement.lang = lang;
+      try { localStorage.setItem('lang', lang); } catch (e) {}
+    });
+  })();
+</script>
+</body>
+</html>
