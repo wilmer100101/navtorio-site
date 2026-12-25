@@ -114,3 +114,5 @@ footer > * { padding: 10px 0; }
 }
 @media (max-width: 480px) { .home { grid-template-columns: 1fr; } .big { grid-column: auto; } .tile { min-height: 190px; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+summary { cursor: pointer; font-weight: 700; padding: .6em 0; }
