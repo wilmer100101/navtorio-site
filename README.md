@@ -4,8 +4,8 @@ Static site (no build step): `index.html`, `style.css`, `privacy.html`, `img/`, 
 English and Swedish on the same page; the button top right switches, the browser language picks the default.
 `CNAME` holds the domain for GitHub Pages — change it if the domain is not navtorio.com.
 
-Before publishing: replace `KONTAKT@EXEMPEL.SE` in `index.html` and `privacy.html` with a real address.
-When the app is out, point the `#store` button in `index.html` at the App Store link.
+The pages' look is the game's own (style.css). Roboto is self-hosted (Apache 2.0): nothing is loaded from other sites.
+When the app is out, put the store links in the hero and in the last panel of `index.html`.
 
 ## Hosting (GitHub Pages, free, HTTPS)
 1. New **public** GitHub repo, e.g. `navtorio-site`; put the contents of this folder at its root and push.

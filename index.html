@@ -2,153 +2,187 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Navtorio – sprint orienteering in real towns</title>
-<meta name="description" content="Navtorio turns real places into sprint orienteering maps and builds the town around you in 3D. Read the map, choose your route, race the clock or your friends.">
+<meta name="description" content="Navtorio turns real places into sprint orienteering maps and builds the town around you in 3D. Read the map, choose your route and race from control to control.">
 <meta property="og:title" content="Navtorio – sprint orienteering in real towns">
-<meta property="og:description" content="Read the map, choose your route, race from control to control. 90+ real towns, multi-level maps, a daily course and races with friends.">
-<meta property="og:image" content="img/control.jpg">
+<meta property="og:description" content="Read the map, choose your route and race from control to control. 77 real places, a daily course and races with friends.">
+<meta property="og:image" content="https://navtorio.com/img/share.jpg">
+<meta property="og:url" content="https://navtorio.com/">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#1c2130">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#111112">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/Roboto-Bold.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="style.css">
+<script>(function(){var l;try{l=localStorage.getItem('lang')}catch(e){}document.documentElement.lang=l||(/^sv/i.test(navigator.language||'')?'sv':'en')})()</script>
 </head>
 <body>
+<div class="town" aria-hidden="true"></div>
+<a class="skip" href="#play"><span class="en">Skip to content</span><span class="sv" lang="sv">Hoppa till innehållet</span></a>
 
-<header class="top">
-  <a class="brand" href="#">
-    <svg class="flag" viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" fill="#fff"/><path d="M20 0V20H0Z" fill="#f08a24"/></svg>
-    Navtorio
-  </a>
+<header>
+  <a class="brand" href="/"><svg class="flag" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="10" fill="#ff6a13"/><path d="M41 7v30a4 4 0 0 1-4 4H7z" fill="#111"/></svg>Navtorio</a>
   <nav>
-    <a href="#features"><span class="en">Features</span><span class="sv">Funktioner</span></a>
-    <a href="#maps"><span class="en">Maps</span><span class="sv">Kartor</span></a>
-    <a href="#how"><span class="en">How to play</span><span class="sv">Så spelar du</span></a>
-    <button id="lang" type="button" aria-label="Byt språk / change language"><span class="en">SV</span><span class="sv">EN</span></button>
+    <a href="#play"><span class="en">The race</span><span class="sv" lang="sv">Loppet</span></a>
+    <a href="#game"><span class="en">The game</span><span class="sv" lang="sv">Spelet</span></a>
+    <a href="#maps"><span class="en">Maps</span><span class="sv" lang="sv">Kartor</span></a>
   </nav>
+  <button id="lang" type="button"><span class="en">Svenska</span><span class="sv" lang="sv">English</span></button>
 </header>
 
+<main>
 <section class="hero">
-  <img class="hero-bg" src="img/control.jpg" alt="">
-  <div class="hero-shade"></div>
-  <svg class="course" viewBox="0 0 600 400" aria-hidden="true">
-    <path d="M70 330 L105 270 L140 330 Z"/>
-    <line x1="120" y1="290" x2="232" y2="182"/>
-    <circle cx="250" cy="165" r="24"/>
-    <line x1="273" y1="160" x2="398" y2="128"/>
-    <circle cx="420" cy="122" r="24"/>
-    <line x1="430" y1="144" x2="482" y2="250"/>
-    <circle cx="492" cy="272" r="18"/><circle cx="492" cy="272" r="27"/>
-  </svg>
-  <div class="hero-text">
-    <h1>Navtorio</h1>
-    <p class="tag">
-      <span class="en">Sprint orienteering in real towns.</span>
-      <span class="sv">Sprintorientering i riktiga städer.</span>
-    </p>
-    <p class="lead">
-      <span class="en">Read the map, pick your way between the houses and race from control to control against the clock – or your friends.</span>
-      <span class="sv">Läs kartan, välj väg mellan husen och spring från kontroll till kontroll mot klockan – eller mot kompisarna.</span>
-    </p>
-    <div class="cta">
-      <a class="btn gold" id="store" href="#get">
-        <span class="en">Coming to iPhone &amp; iPad</span><span class="sv">Kommer till iPhone &amp; iPad</span>
-      </a>
-      <a class="btn ghost" href="#features"><span class="en">See what it is</span><span class="sv">Se vad det är</span></a>
-    </div>
+  <picture><source media="(max-width:700px)" srcset="img/hero-tall.jpg"><img src="img/hero.jpg" width="1920" height="1080" alt="A street in the game" data-sv="En gata i spelet" fetchpriority="high"></picture>
+  <div class="say">
+    <h1><span class="en">Sprint orienteering in real towns</span><span class="sv" lang="sv">Sprintorientering i riktiga städer</span></h1>
+    <p><span class="en">Read the map, choose your way between the houses and run from control to control.</span><span class="sv" lang="sv">Läs kartan, välj väg mellan husen och spring från kontroll till kontroll.</span></p>
+    <div class="row"><a class="prime" href="#maps"><span class="en">See the maps</span><span class="sv" lang="sv">Se kartorna</span></a><span class="soon"><span class="en">Coming soon to Android and iPhone</span><span class="sv" lang="sv">Kommer snart till Android och iPhone</span></span></div>
   </div>
 </section>
 
-<section id="features" class="wrap">
-  <h2><span class="en">The map is your only help</span><span class="sv">Kartan är din enda hjälp</span></h2>
-  <div class="grid">
-    <article>
-      <h3><span class="en">Real places</span><span class="sv">Riktiga platser</span></h3>
-      <p><span class="en">Gamla stan, Visby, Bergen, Venice, Shibuya and 90+ more, drawn to the sprint standard ISSprOM with alleys, stairs, walls and out-of-bounds areas.</span>
-         <span class="sv">Gamla stan, Visby, Bergen, Venedig, Shibuya och 90+ till, ritade enligt sprintnormen ISSprOM med gränder, trappor, murar och förbjudna områden.</span></p>
-    </article>
-    <article>
-      <h3><span class="en">Route choice that matters</span><span class="sv">Vägval som avgör</span></h3>
-      <p><span class="en">Every leg is set to have more than one sensible way. After the finish you see where you lost time.</span>
-         <span class="sv">Varje sträcka läggs för att ha mer än ett rimligt alternativ. Efter målgång ser du var du tappade tid.</span></p>
-    </article>
-    <article>
-      <h3><span class="en">Multi-level maps</span><span class="sv">Flera nivåer</span></h3>
-      <p><span class="en">Courses over footbridges, decks and through underpasses – up the stairs and out the other side.</span>
-         <span class="sv">Banor över gångbroar, däck och genom gångtunnlar – upp för trappan och ut på andra sidan.</span></p>
-    </article>
-    <article>
-      <h3><span class="en">Daily course</span><span class="sv">Dagens bana</span></h3>
-      <p><span class="en">The same course for everyone, every day. Medals, weekly missions, ranks and prize chests to open.</span>
-         <span class="sv">Samma bana för alla, varje dag. Medaljer, veckouppdrag, rang och priskistor att öppna.</span></p>
-    </article>
-    <article>
-      <h3><span class="en">Play with friends</span><span class="sv">Spela med kompisar</span></h3>
-      <p><span class="en">Create a race and share the code. Works on the same Wi-Fi or over the internet.</span>
-         <span class="sv">Skapa ett lopp och dela koden. Fungerar på samma wifi eller över internet.</span></p>
-    </article>
-    <article>
-      <h3><span class="en">Your own place</span><span class="sv">Egen plats</span></h3>
-      <p><span class="en">Search for any town – the game finds the hardest sprint area nearby and makes a map of it.</span>
-         <span class="sv">Sök fram vilken stad som helst – spelet hittar den svåraste sprintrutan i närheten och gör en karta av den.</span></p>
-    </article>
+<section id="play" class="wrap">
+  <h2><span class="en">How a race goes</span><span class="sv" lang="sv">Så går ett lopp till</span></h2>
+  <div class="race">
+    <figure class="wide"><img src="img/map.jpg" width="1600" height="738" alt="The paper map open in a race, with the course drawn on it" data-sv="Papperskartan uppslagen under ett lopp, med banan inritad" loading="lazy" decoding="async"><figcaption><b><span class="en">Read the map</span><span class="sv" lang="sv">Läs kartan</span></b><span class="en">It is drawn like a real sprint map: alleys, stairs, walls and what you may not cross. It turns with you, so ahead is always up.</span><span class="sv" lang="sv">Den är ritad som en riktig sprintkarta: gränder, trappor, murar och det du inte får passera. Den vrids med dig, så framåt är alltid uppåt.</span></figcaption></figure>
+    <figure><img src="img/run.jpg" width="1440" height="900" alt="A control by the town wall in Visby" data-sv="En kontroll vid ringmuren i Visby" loading="lazy" decoding="async"><figcaption><b><span class="en">Choose your way</span><span class="sv" lang="sv">Välj väg</span></b><span class="en">Left or right around the block? The town looks like the map, if you read it right.</span><span class="sv" lang="sv">Vänster eller höger om kvarteret? Staden ser ut som kartan, om du läser rätt.</span></figcaption></figure>
+    <figure><img src="img/replay.jpg" width="1066" height="666" alt="The race played back on the map" data-sv="Loppet uppspelat på kartan" loading="lazy" decoding="async"><figcaption><b><span class="en">See where you lost time</span><span class="sv" lang="sv">Se var du tappade tid</span></b><span class="en">Play the race again on the map, leg by leg, beside everyone you ran against.</span><span class="sv" lang="sv">Spela upp loppet på kartan, sträcka för sträcka, bredvid alla du sprang mot.</span></figcaption></figure>
   </div>
 </section>
 
-<section class="shots wrap">
-  <figure class="wide"><img src="img/gallery.jpg" alt="The map gallery in Navtorio" loading="lazy">
-    <figcaption><span class="en">Pick a town – every map is a real place.</span><span class="sv">Välj en stad – varje karta är en verklig plats.</span></figcaption></figure>
-  <figure><img src="img/runners.jpg" alt="Racing computer runners through a town" loading="lazy">
-    <figcaption><span class="en">Race computer runners, a ghost of your best, or friends.</span><span class="sv">Spring mot datorlöpare, ett spöke av ditt rekord eller kompisar.</span></figcaption></figure>
+<section id="game" class="wrap">
+  <h2><span class="en">Alone or with friends</span><span class="sv" lang="sv">Själv eller med kompisar</span></h2>
+  <div class="home">
+    <article class="tile big"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg><h3><span class="en">Play alone</span><span class="sv" lang="sv">Spela själv</span></h3><p><span class="en">Mass start, individual start or a knockout from qualification to final, against computer runners who keep up with you.</span><span class="sv" lang="sv">Masstart, individuell start eller knockout från kval till final, mot datorlöpare som följer med i ditt tempo.</span></p></article>
+    <article class="tile "><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.4"/><path d="M2.8 19.5c.4-3.6 2.900-5.600 6.200-5.600s5.800 2 6.200 5.600M15.800 4.900a3.400 3.400 0 0 1 0 6.200M18 14.500c1.900.9 3 2.600 3.200 5"/></svg><h3><span class="en">Play with friends</span><span class="sv" lang="sv">Spela med kompisar</span></h3><p><span class="en">Create a race and share the code. On the same Wi-Fi, or over the internet.</span><span class="sv" lang="sv">Skapa ett lopp och dela koden. På samma wifi eller över internet.</span></p></article>
+    <article class="tile "><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15.500" rx="3.500"/><path d="M4 10h16M8.500 3v4M15.500 3v4"/><circle cx="12" cy="15" r="1.300" fill="currentColor" stroke="none"/></svg><h3><span class="en">Daily course</span><span class="sv" lang="sv">Dagens bana</span></h3><p><span class="en">The same course for everyone, a new one every day.</span><span class="sv" lang="sv">Samma bana för alla, en ny varje dag.</span></p></article>
+    <article class="tile "><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.500 4h9v5.500a4.500 4.500 0 0 1-9 0zM7.500 6H4c0 3 1.300 4.800 3.700 5M16.500 6H20c0 3-1.300 4.800-3.700 5M12 14v5M8.500 20h7"/></svg><h3><span class="en">Leaderboards</span><span class="sv" lang="sv">Topplistor</span></h3><p><span class="en">Your best times beside your friends’. Join the world list if you want to, under a name you choose.</span><span class="sv" lang="sv">Dina bästa tider bredvid kompisarnas. Var med på världslistan om du vill, med ett namn du väljer.</span></p></article>
+    <article class="tile "><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.500" cy="18" r="2.300"/><circle cx="18.500" cy="6" r="2.300"/><path d="M7 16.300 10 10l4 4.500 3.300-6.500"/></svg><h3><span class="en">Medals and cards</span><span class="sv" lang="sv">Medaljer och kort</span></h3><p><span class="en">Bronze, silver and gold on every course. Every finished race deals cards with kits, compasses and more.</span><span class="sv" lang="sv">Brons, silver och guld på varje bana. Varje lopp i mål ger kort med dräkter, kompasser och annat.</span></p></article>
+    <article class="tile "><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c4.500-4.800 6.800-8.300 6.800-11.200a6.800 6.800 0 0 0-13.600 0C5.200 12.700 7.500 16.200 12 21z"/><circle cx="12" cy="9.800" r="2.300"/></svg><h3><span class="en">Your own place</span><span class="sv" lang="sv">Egen plats</span></h3><p><span class="en">Search for a town, and the game finds a tricky part of it and makes the map.</span><span class="sv" lang="sv">Sök upp en stad, så hittar spelet en klurig del av den och gör kartan.</span></p></article>
+  </div>
 </section>
 
 <section id="maps" class="wrap">
-  <h2><span class="en">90+ towns to run</span><span class="sv">90+ städer att springa i</span></h2>
-  <div class="maps">
-    <figure><img src="img/map-gamla-stan.jpg" alt="" loading="lazy"><figcaption>Gamla stan</figcaption></figure>
-    <figure><img src="img/map-visby.jpg" alt="" loading="lazy"><figcaption>Visby</figcaption></figure>
-    <figure><img src="img/map-bergen.jpg" alt="" loading="lazy"><figcaption>Bergen</figcaption></figure>
-    <figure><img src="img/map-venice.jpg" alt="" loading="lazy"><figcaption><span class="en">Venice</span><span class="sv">Venedig</span></figcaption></figure>
-    <figure><img src="img/map-barbican.jpg" alt="" loading="lazy"><figcaption>Barbican</figcaption></figure>
-    <figure><img src="img/map-siena.jpg" alt="" loading="lazy"><figcaption>Siena</figcaption></figure>
-    <figure><img src="img/map-shibuya.jpg" alt="" loading="lazy"><figcaption>Shibuya</figcaption></figure>
-    <figure><img src="img/map-solothurn.jpg" alt="" loading="lazy"><figcaption>Solothurn</figcaption></figure>
+  <h2><span class="en">Pick a map</span><span class="sv" lang="sv">Välj karta</span></h2>
+  <p class="under"><span class="en">77 real places, from Visby’s alleys to the decks of Tokyo.</span><span class="sv" lang="sv">77 riktiga platser, från Visbys gränder till Tokyos gångdäck.</span></p>
+  <div class="chips" role="group" aria-label="Kind of map" data-sv-label="Typ av karta"><button type="button" aria-pressed="true" data-k=""><span class="en">All</span><span class="sv" lang="sv">Alla</span></button><button type="button" aria-pressed="false" data-k="0"><span class="en">Old town</span><span class="sv" lang="sv">Gammal stad</span></button><button type="button" aria-pressed="false" data-k="1"><span class="en">Multi-level</span><span class="sv" lang="sv">Flera nivåer</span></button><button type="button" aria-pressed="false" data-k="2"><span class="en">Island and quay</span><span class="sv" lang="sv">Ö och kaj</span></button><button type="button" aria-pressed="false" data-k="3"><span class="en">Stone town</span><span class="sv" lang="sv">Stenstad</span></button><button type="button" aria-pressed="false" data-k="4"><span class="en">Harbour and new build</span><span class="sv" lang="sv">Hamn och nybyggt</span></button><button type="button" aria-pressed="false" data-k="5">Campus</button><button type="button" aria-pressed="false" data-k="6"><span class="en">Suburb</span><span class="sv" lang="sv">Förort</span></button><button type="button" aria-pressed="false" data-k="7"><span class="en">Houses and gardens</span><span class="sv" lang="sv">Villor</span></button></div>
+  <ul class="cards short" id="cards"><li data-k="0"><img src="img/maps/visby.jpg" width="480" height="300" alt="" loading="lazy" decoding="async"><b>Visby</b><small><span class="en">Gotland, Sweden</span><span class="sv" lang="sv">Gotland, Sverige</span> · <span class="en">Old town</span><span class="sv" lang="sv">Gammal stad</span></small></li>
+<li data-k="0"><img src="img/maps/siena.jpg" width="480" height="300" alt="" loading="lazy" decoding="async"><b>Siena</b><small><span class="en">Italy</span><span class="sv" lang="sv">Italien</span> · <span class="en">Old town</span><span class="sv" lang="sv">Gammal stad</span></small></li>
+<li data-k="2"><img src="img/maps/bergen.jpg" width="480" height="300" alt="" loading="lazy" decoding="async"><b>Bergen</b><small><span class="en">Norway</span><span class="sv" lang="sv">Norge</span> · <span class="en">Island and quay</span><span class="sv" lang="sv">Ö och kaj</span></small></li>
+<li data-k="2"><img src="img/maps/venedig.jpg" width="480" height="300" alt="" loading="lazy" decoding="async"><b><span class="en">Venice</span><span class="sv" lang="sv">Venedig</span></b><small><span class="en">Italy</span><span class="sv" lang="sv">Italien</span> · <span class="en">Island and quay</span><span class="sv" lang="sv">Ö och kaj</span></small></li>
+<li data-k="1"><img src="img/maps/shibuya.jpg" width="480" height="300" alt="" loading="lazy" decoding="async"><b>Shibuya</b><small>Tokyo, Japan · <span class="en">Multi-level</span><span class="sv" lang="sv">Flera nivåer</span></small></li>
+<li data-k="0"><img src="img/maps/prag.jpg" width="480" height="300" alt="" loading="lazy" decoding="async"><b><span class="en">Prague</span><span class="sv" lang="sv">Prag</span></b><small><span class="en">Czechia</span><span class="sv" lang="sv">Tjeckien</span> · <span class="en">Old town</span><span class="sv" lang="sv">Gammal stad</span></small></li>
+<li data-k="0"><img src="img/maps/gamla-stan.jpg" width="480" height="300" alt="" loading="lazy" decoding="async"><b>Gamla stan</b><small><span class="en">Stockholm, Sweden</span><span class="sv" lang="sv">Stockholm, Sverige</span> · <span class="en">Old town</span><span class="sv" lang="sv">Gammal stad</span></small></li>
+<li data-k="1"><img src="img/maps/barbican.jpg" width="480" height="300" alt="" loading="lazy" decoding="async"><b>Barbican</b><small>London, England · <span class="en">Multi-level</span><span class="sv" lang="sv">Flera nivåer</span></small></li>
+<li data-k="0"><img src="img/maps/bern.jpg" width="480" height="300" alt="" loading="lazy" decoding="async"><b>Bern</b><small><span class="en">Switzerland</span><span class="sv" lang="sv">Schweiz</span> · <span class="en">Old town</span><span class="sv" lang="sv">Gammal stad</span></small></li>
+<li data-k="1"><img src="img/maps/chicago-loop.jpg" width="480" height="300" alt="" loading="lazy" decoding="async"><b>Chicago Loop</b><small>USA · <span class="en">Multi-level</span><span class="sv" lang="sv">Flera nivåer</span></small></li>
+<li data-k="0"><img src="img/maps/tallinn.jpg" width="480" height="300" alt="" loading="lazy" decoding="async"><b>Tallinn</b><small><span class="en">Estonia</span><span class="sv" lang="sv">Estland</span> · <span class="en">Old town</span><span class="sv" lang="sv">Gammal stad</span></small></li>
+<li data-k="6"><img src="img/maps/rinkeby.jpg" width="480" height="300" alt="" loading="lazy" decoding="async"><b>Rinkeby</b><small><span class="en">Stockholm, Sweden</span><span class="sv" lang="sv">Stockholm, Sverige</span> · <span class="en">Suburb</span><span class="sv" lang="sv">Förort</span></small></li>
+<li data-k="3" class="more"><img src="img/maps/aarhus.jpg" width="480" height="300" alt="" loading="lazy" decoding="async"><b>Aarhus</b><small><span class="en">Denmark</span><span class="sv" lang="sv">Danmark</span> · <span class="en">Stone town</span><span class="sv" lang="sv">Stenstad</span></small></li>
+<li data-k="1" class="more"><img src="img/maps/admiralty.jpg" width="480" height="300" alt="" loading="lazy" decoding="async"><b>Admiralty</b><small><span class="en">Hong Kong, China</span><span class="sv" lang="sv">Hongkong, Kina</span> · <span class="en">Multi-level</span><span class="sv" lang="sv">Flera nivåer</span></small></li>
+<li data-k="1" class="more"><img src="img/maps/akalla.jpg" width="480" height="300" alt="" loading="lazy" decoding="async"><b>Akalla</b><small><span class="en">Stockholm, Sweden</span><span class="sv" lang="sv">Stockholm, Sverige</span> · <span class="en">Multi-level</span><span class="sv" lang="sv">Flera nivåer</span></small></li>
+<li data-k="1" class="more"><img src="img/maps/bijlmer.jpg" width="480" height="300" alt="" loading="lazy" decoding="async"><b>Bijlmer</b><small><span class="en">Amsterdam, Netherlands</span><span class="sv" lang="sv">Amsterdam, Nederländerna</span> · <span class="en">Multi-level</span><span class="sv" lang="sv">Flera nivåer</span></small></li>
+<li data-k="1" class="more"><img src="img/maps/calgary.jpg" width="480" height="300" alt="" loading="lazy" decoding="async"><b>Calgary</b><small><span class="en">Canada</span><span class="sv" lang="sv">Kanada</span> · <span class="en">Multi-level</span><span class="sv" lang="sv">Flera nivåer</span></small></li>
+<li data-k="1" class="more"><img src="img/maps/canary-wharf.jpg" width="480" height="300" alt="" loading="lazy" decoding="async"><b>Canary Wharf</b><small>London, England · <span class="en">Multi-level</span><span class="sv" lang="sv">Flera nivåer</span></small></li>
+<li data-k="1" class="more"><img src="img/maps/cergy.jpg" width="480" height="300" alt="" loading="lazy" decoding="async"><b>Cergy</b><small><span class="en">France</span><span class="sv" lang="sv">Frankrike</span> · <span class="en">Multi-level</span><span class="sv" lang="sv">Flera nivåer</span></small></li>
+<li data-k="5" class="more"><img src="img/maps/chalmers.jpg" width="480" height="300" alt="" loading="lazy" decoding="async"><b>Chalmers</b><small><span class="en">Gothenburg, Sweden</span><span class="sv" lang="sv">Göteborg, Sverige</span> · Campus</small></li>
+<li data-k="1" class="more"><img src="img/maps/chiado.jpg" width="480" height="300" alt="" loading="lazy" decoding="async"><b>Chiado</b><small><span class="en">Lisbon, Portugal</span><span class="sv" lang="sv">Lissabon, Portugal</span> · <span class="en">Multi-level</span><span class="sv" lang="sv">Flera nivåer</span></small></li>
+<li data-k="2" class="more"><img src="img/maps/christianshavn.jpg" width="480" height="300" alt="" loading="lazy" decoding="async"><b>Christianshavn</b><small><span class="en">Copenhagen, Denmark</span><span class="sv" lang="sv">Köpenhamn, Danmark</span> · <span class="en">Island and quay</span><span class="sv" lang="sv">Ö och kaj</span></small></li>
+<li data-k="1" class="more"><img src="img/maps/cumbernauld.jpg" width="480" height="300" alt="" loading="lazy" decoding="async"><b>Cumbernauld</b><small><span class="en">Scotland</span><span class="sv" lang="sv">Skottland</span> · <span class="en">Multi-level</span><span class="sv" lang="sv">Flera nivåer</span></small></li>
+<li data-k="1" class="more"><img src="img/maps/darling-harbour.jpg" width="480" height="300" alt="" loading="lazy" decoding="async"><b>Darling Harbour</b><small><span class="en">Sydney, Australia</span><span class="sv" lang="sv">Sydney, Australien</span> · <span class="en">Multi-level</span><span class="sv" lang="sv">Flera nivåer</span></small></li>
+<li data-k="1" class="more"><img src="img/maps/des-moines.jpg" width="480" height="300" alt="" loading="lazy" decoding="async"><b>Des Moines</b><small>Iowa, USA · <span class="en">Multi-level</span><span class="sv" lang="sv">Flera nivåer</span></small></li>
+<li data-k="7" class="more"><img src="img/maps/djursholm.jpg" width="480" height="300" alt="" loading="lazy" decoding="async"><b>Djursholm</b><small><span class="en">Danderyd, Sweden</span><span class="sv" lang="sv">Danderyd, Sverige</span> · <span class="en">Houses and gardens</span><span class="sv" lang="sv">Villor</span></small></li>
+<li data-k="1" class="more"><img src="img/maps/farsta.jpg" width="480" height="300" alt="" loading="lazy" decoding="async"><b>Farsta</b><small><span class="en">Stockholm, Sweden</span><span class="sv" lang="sv">Stockholm, Sverige</span> · <span class="en">Multi-level</span><span class="sv" lang="sv">Flera nivåer</span></small></li>
+<li data-k="1" class="more"><img src="img/maps/front-de-seine.jpg" width="480" height="300" alt="" loading="lazy" decoding="async"><b>Front de Seine</b><small><span class="en">Paris, France</span><span class="sv" lang="sv">Paris, Frankrike</span> · <span class="en">Multi-level</span><span class="sv" lang="sv">Flera nivåer</span></small></li>
+<li data-k="1" class="more"><img src="img/maps/frolunda-torg.jpg" width="480" height="300" alt="" loading="lazy" decoding="async"><b>Frölunda torg</b><small><span class="en">Gothenburg, Sweden</span><span class="sv" lang="sv">Göteborg, Sverige</span> · <span class="en">Multi-level</span><span class="sv" lang="sv">Flera nivåer</span></small></li>
+<li data-k="1" class="more"><img src="img/maps/genua-centrum.jpg" width="480" height="300" alt="" loading="lazy" decoding="async"><b><span class="en">Genoa centre</span><span class="sv" lang="sv">Genua centrum</span></b><small><span class="en">Italy</span><span class="sv" lang="sv">Italien</span> · <span class="en">Multi-level</span><span class="sv" lang="sv">Flera nivåer</span></small></li>
+<li data-k="3" class="more"><img src="img/maps/haga.jpg" width="480" height="300" alt="" loading="lazy" decoding="async"><b>Haga</b><small><span class="en">Gothenburg, Sweden</span><span class="sv" lang="sv">Göteborg, Sverige</span> · <span class="en">Stone town</span><span class="sv" lang="sv">Stenstad</span></small></li>
+<li data-k="4" class="more"><img src="img/maps/hammarby-sjostad.jpg" width="480" height="300" alt="" loading="lazy" decoding="async"><b>Hammarby sjöstad</b><small><span class="en">Stockholm, Sweden</span><span class="sv" lang="sv">Stockholm, Sverige</span> · <span class="en">Harbour and new build</span><span class="sv" lang="sv">Hamn och nybyggt</span></small></li>
+<li data-k="1" class="more"><img src="img/maps/hongkong-central.jpg" width="480" height="300" alt="" loading="lazy" decoding="async"><b>Hongkong Central</b><small><span class="en">Hong Kong, China</span><span class="sv" lang="sv">Hongkong, Kina</span> · <span class="en">Multi-level</span><span class="sv" lang="sv">Flera nivåer</span></small></li>
+<li data-k="1" class="more"><img src="img/maps/itakeskus.jpg" width="480" height="300" alt="" loading="lazy" decoding="async"><b>Itäkeskus</b><small><span class="en">Helsinki, Finland</span><span class="sv" lang="sv">Helsingfors, Finland</span> · <span class="en">Multi-level</span><span class="sv" lang="sv">Flera nivåer</span></small></li>
+<li data-k="1" class="more"><img src="img/maps/jurong-east.jpg" width="480" height="300" alt="" loading="lazy" decoding="async"><b>Jurong East</b><small>Singapore · <span class="en">Multi-level</span><span class="sv" lang="sv">Flera nivåer</span></small></li>
+<li data-k="1" class="more"><img src="img/maps/kamppi.jpg" width="480" height="300" alt="" loading="lazy" decoding="async"><b>Kamppi</b><small><span class="en">Helsinki, Finland</span><span class="sv" lang="sv">Helsingfors, Finland</span> · <span class="en">Multi-level</span><span class="sv" lang="sv">Flera nivåer</span></small></li>
+<li data-k="1" class="more"><img src="img/maps/kista.jpg" width="480" height="300" alt="" loading="lazy" decoding="async"><b>Kista</b><small><span class="en">Stockholm, Sweden</span><span class="sv" lang="sv">Stockholm, Sverige</span> · <span class="en">Multi-level</span><span class="sv" lang="sv">Flera nivåer</span></small></li>
+<li data-k="5" class="more"><img src="img/maps/kth.jpg" width="480" height="300" alt="" loading="lazy" decoding="async"><b>KTH</b><small><span class="en">Stockholm, Sweden</span><span class="sv" lang="sv">Stockholm, Sverige</span> · Campus</small></li>
+<li data-k="1" class="more"><img src="img/maps/la-defense.jpg" width="480" height="300" alt="" loading="lazy" decoding="async"><b>La Défense</b><small><span class="en">Paris, France</span><span class="sv" lang="sv">Paris, Frankrike</span> · <span class="en">Multi-level</span><span class="sv" lang="sv">Flera nivåer</span></small></li>
+<li data-k="1" class="more"><img src="img/maps/le-mirail.jpg" width="480" height="300" alt="" loading="lazy" decoding="async"><b>Le Mirail</b><small><span class="en">Toulouse, France</span><span class="sv" lang="sv">Toulouse, Frankrike</span> · <span class="en">Multi-level</span><span class="sv" lang="sv">Flera nivåer</span></small></li>
+<li data-k="1" class="more"><img src="img/maps/liljeholmen.jpg" width="480" height="300" alt="" loading="lazy" decoding="async"><b>Liljeholmen</b><small><span class="en">Stockholm, Sweden</span><span class="sv" lang="sv">Stockholm, Sverige</span> · <span class="en">Multi-level</span><span class="sv" lang="sv">Flera nivåer</span></small></li>
+<li data-k="1" class="more"><img src="img/maps/lujiazui.jpg" width="480" height="300" alt="" loading="lazy" decoding="async"><b>Lujiazui</b><small><span class="en">Shanghai, China</span><span class="sv" lang="sv">Shanghai, Kina</span> · <span class="en">Multi-level</span><span class="sv" lang="sv">Flera nivåer</span></small></li>
+<li data-k="0" class="more"><img src="img/maps/lund.jpg" width="480" height="300" alt="" loading="lazy" decoding="async"><b>Lund</b><small><span class="en">Scania, Sweden</span><span class="sv" lang="sv">Skåne, Sverige</span> · <span class="en">Old town</span><span class="sv" lang="sv">Gammal stad</span></small></li>
+<li data-k="1" class="more"><img src="img/maps/meriadeck.jpg" width="480" height="300" alt="" loading="lazy" decoding="async"><b>Mériadeck</b><small><span class="en">Bordeaux, France</span><span class="sv" lang="sv">Bordeaux, Frankrike</span> · <span class="en">Multi-level</span><span class="sv" lang="sv">Flera nivåer</span></small></li>
+<li data-k="1" class="more"><img src="img/maps/milton-keynes.jpg" width="480" height="300" alt="" loading="lazy" decoding="async"><b>Milton Keynes</b><small>England · <span class="en">Multi-level</span><span class="sv" lang="sv">Flera nivåer</span></small></li>
+<li data-k="1" class="more"><img src="img/maps/minato-mirai.jpg" width="480" height="300" alt="" loading="lazy" decoding="async"><b>Minato Mirai</b><small>Yokohama, Japan · <span class="en">Multi-level</span><span class="sv" lang="sv">Flera nivåer</span></small></li>
+<li data-k="1" class="more"><img src="img/maps/minneapolis.jpg" width="480" height="300" alt="" loading="lazy" decoding="async"><b>Minneapolis</b><small>USA · <span class="en">Multi-level</span><span class="sv" lang="sv">Flera nivåer</span></small></li>
+<li data-k="1" class="more"><img src="img/maps/montparnasse.jpg" width="480" height="300" alt="" loading="lazy" decoding="async"><b>Montparnasse</b><small><span class="en">Paris, France</span><span class="sv" lang="sv">Paris, Frankrike</span> · <span class="en">Multi-level</span><span class="sv" lang="sv">Flera nivåer</span></small></li>
+<li data-k="1" class="more"><img src="img/maps/montreal-centre.jpg" width="480" height="300" alt="" loading="lazy" decoding="async"><b>Montréal centre</b><small><span class="en">Canada</span><span class="sv" lang="sv">Kanada</span> · <span class="en">Multi-level</span><span class="sv" lang="sv">Flera nivåer</span></small></li>
+<li data-k="3" class="more"><img src="img/maps/norrkoping.jpg" width="480" height="300" alt="" loading="lazy" decoding="async"><b>Norrköping</b><small><span class="en">Östergötland, Sweden</span><span class="sv" lang="sv">Östergötland, Sverige</span> · <span class="en">Stone town</span><span class="sv" lang="sv">Stenstad</span></small></li>
+<li data-k="1" class="more"><img src="img/maps/oslo-barcode.jpg" width="480" height="300" alt="" loading="lazy" decoding="async"><b>Oslo Barcode</b><small><span class="en">Oslo, Norway</span><span class="sv" lang="sv">Oslo, Norge</span> · <span class="en">Multi-level</span><span class="sv" lang="sv">Flera nivåer</span></small></li>
+<li data-k="1" class="more"><img src="img/maps/part-dieu.jpg" width="480" height="300" alt="" loading="lazy" decoding="async"><b>Part-Dieu</b><small><span class="en">Lyon, France</span><span class="sv" lang="sv">Lyon, Frankrike</span> · <span class="en">Multi-level</span><span class="sv" lang="sv">Flera nivåer</span></small></li>
+<li data-k="1" class="more"><img src="img/maps/pasila.jpg" width="480" height="300" alt="" loading="lazy" decoding="async"><b>Pasila</b><small><span class="en">Helsinki, Finland</span><span class="sv" lang="sv">Helsingfors, Finland</span> · <span class="en">Multi-level</span><span class="sv" lang="sv">Flera nivåer</span></small></li>
+<li data-k="0" class="more"><img src="img/maps/rauma.jpg" width="480" height="300" alt="" loading="lazy" decoding="async"><b>Rauma</b><small>Finland · <span class="en">Old town</span><span class="sv" lang="sv">Gammal stad</span></small></li>
+<li data-k="1" class="more"><img src="img/maps/rotterdam-blaak.jpg" width="480" height="300" alt="" loading="lazy" decoding="async"><b>Rotterdam Blaak</b><small><span class="en">Netherlands</span><span class="sv" lang="sv">Nederländerna</span> · <span class="en">Multi-level</span><span class="sv" lang="sv">Flera nivåer</span></small></li>
+<li data-k="1" class="more"><img src="img/maps/saint-paul.jpg" width="480" height="300" alt="" loading="lazy" decoding="async"><b>Saint Paul</b><small>Minnesota, USA · <span class="en">Multi-level</span><span class="sv" lang="sv">Flera nivåer</span></small></li>
+<li data-k="1" class="more"><img src="img/maps/sergels-torg.jpg" width="480" height="300" alt="" loading="lazy" decoding="async"><b>Sergels torg</b><small><span class="en">Stockholm, Sweden</span><span class="sv" lang="sv">Stockholm, Sverige</span> · <span class="en">Multi-level</span><span class="sv" lang="sv">Flera nivåer</span></small></li>
+<li data-k="1" class="more"><img src="img/maps/sha-tin.jpg" width="480" height="300" alt="" loading="lazy" decoding="async"><b>Sha Tin</b><small><span class="en">Hong Kong, China</span><span class="sv" lang="sv">Hongkong, Kina</span> · <span class="en">Multi-level</span><span class="sv" lang="sv">Flera nivåer</span></small></li>
+<li data-k="1" class="more"><img src="img/maps/shinjuku.jpg" width="480" height="300" alt="" loading="lazy" decoding="async"><b>Shinjuku</b><small>Tokyo, Japan · <span class="en">Multi-level</span><span class="sv" lang="sv">Flera nivåer</span></small></li>
+<li data-k="1" class="more"><img src="img/maps/shiodome.jpg" width="480" height="300" alt="" loading="lazy" decoding="async"><b>Shiodome</b><small>Tokyo, Japan · <span class="en">Multi-level</span><span class="sv" lang="sv">Flera nivåer</span></small></li>
+<li data-k="0" class="more"><img src="img/maps/sigtuna.jpg" width="480" height="300" alt="" loading="lazy" decoding="async"><b>Sigtuna</b><small><span class="en">Uppland, Sweden</span><span class="sv" lang="sv">Uppland, Sverige</span> · <span class="en">Old town</span><span class="sv" lang="sv">Gammal stad</span></small></li>
+<li data-k="1" class="more"><img src="img/maps/singapore-marina.jpg" width="480" height="300" alt="" loading="lazy" decoding="async"><b>Singapore Marina</b><small>Singapore · <span class="en">Multi-level</span><span class="sv" lang="sv">Flera nivåer</span></small></li>
+<li data-k="2" class="more"><img src="img/maps/skeppsholmen.jpg" width="480" height="300" alt="" loading="lazy" decoding="async"><b>Skeppsholmen</b><small><span class="en">Stockholm, Sweden</span><span class="sv" lang="sv">Stockholm, Sverige</span> · <span class="en">Island and quay</span><span class="sv" lang="sv">Ö och kaj</span></small></li>
+<li data-k="1" class="more"><img src="img/maps/skarholmen.jpg" width="480" height="300" alt="" loading="lazy" decoding="async"><b>Skärholmen</b><small><span class="en">Stockholm, Sweden</span><span class="sv" lang="sv">Stockholm, Sverige</span> · <span class="en">Multi-level</span><span class="sv" lang="sv">Flera nivåer</span></small></li>
+<li data-k="1" class="more"><img src="img/maps/slussen.jpg" width="480" height="300" alt="" loading="lazy" decoding="async"><b>Slussen</b><small><span class="en">Stockholm, Sweden</span><span class="sv" lang="sv">Stockholm, Sverige</span> · <span class="en">Multi-level</span><span class="sv" lang="sv">Flera nivåer</span></small></li>
+<li data-k="0" class="more"><img src="img/maps/solothurn.jpg" width="480" height="300" alt="" loading="lazy" decoding="async"><b>Solothurn</b><small><span class="en">Switzerland</span><span class="sv" lang="sv">Schweiz</span> · <span class="en">Old town</span><span class="sv" lang="sv">Gammal stad</span></small></li>
+<li data-k="1" class="more"><img src="img/maps/southbank.jpg" width="480" height="300" alt="" loading="lazy" decoding="async"><b>Southbank</b><small>London, England · <span class="en">Multi-level</span><span class="sv" lang="sv">Flera nivåer</span></small></li>
+<li data-k="1" class="more"><img src="img/maps/tensta.jpg" width="480" height="300" alt="" loading="lazy" decoding="async"><b>Tensta</b><small><span class="en">Stockholm, Sweden</span><span class="sv" lang="sv">Stockholm, Sverige</span> · <span class="en">Multi-level</span><span class="sv" lang="sv">Flera nivåer</span></small></li>
+<li data-k="1" class="more"><img src="img/maps/thamesmead.jpg" width="480" height="300" alt="" loading="lazy" decoding="async"><b>Thamesmead</b><small>London, England · <span class="en">Multi-level</span><span class="sv" lang="sv">Flera nivåer</span></small></li>
+<li data-k="1" class="more"><img src="img/maps/toronto-path.jpg" width="480" height="300" alt="" loading="lazy" decoding="async"><b>Toronto PATH</b><small><span class="en">Canada</span><span class="sv" lang="sv">Kanada</span> · <span class="en">Multi-level</span><span class="sv" lang="sv">Flera nivåer</span></small></li>
+<li data-k="1" class="more"><img src="img/maps/tsim-sha-tsui-east.jpg" width="480" height="300" alt="" loading="lazy" decoding="async"><b>Tsim Sha Tsui East</b><small><span class="en">Hong Kong, China</span><span class="sv" lang="sv">Hongkong, Kina</span> · <span class="en">Multi-level</span><span class="sv" lang="sv">Flera nivåer</span></small></li>
+<li data-k="1" class="more"><img src="img/maps/umeda.jpg" width="480" height="300" alt="" loading="lazy" decoding="async"><b>Umeda</b><small>Osaka, Japan · <span class="en">Multi-level</span><span class="sv" lang="sv">Flera nivåer</span></small></li>
+<li data-k="1" class="more"><img src="img/maps/vallingby.jpg" width="480" height="300" alt="" loading="lazy" decoding="async"><b>Vällingby</b><small><span class="en">Stockholm, Sweden</span><span class="sv" lang="sv">Stockholm, Sverige</span> · <span class="en">Multi-level</span><span class="sv" lang="sv">Flera nivåer</span></small></li>
+<li data-k="4" class="more"><img src="img/maps/vastra-hamnen.jpg" width="480" height="300" alt="" loading="lazy" decoding="async"><b>Västra hamnen</b><small><span class="en">Malmö, Sweden</span><span class="sv" lang="sv">Malmö, Sverige</span> · <span class="en">Harbour and new build</span><span class="sv" lang="sv">Hamn och nybyggt</span></small></li>
+<li data-k="1" class="more"><img src="img/maps/xinyi.jpg" width="480" height="300" alt="" loading="lazy" decoding="async"><b>Xinyi</b><small>Taipei, Taiwan · <span class="en">Multi-level</span><span class="sv" lang="sv">Flera nivåer</span></small></li>
+<li data-k="0" class="more"><img src="img/maps/ystad.jpg" width="480" height="300" alt="" loading="lazy" decoding="async"><b>Ystad</b><small><span class="en">Scania, Sweden</span><span class="sv" lang="sv">Skåne, Sverige</span> · <span class="en">Old town</span><span class="sv" lang="sv">Gammal stad</span></small></li>
+<li data-k="1" class="more"><img src="img/maps/orestad.jpg" width="480" height="300" alt="" loading="lazy" decoding="async"><b>Ørestad</b><small><span class="en">Copenhagen, Denmark</span><span class="sv" lang="sv">Köpenhamn, Danmark</span> · <span class="en">Multi-level</span><span class="sv" lang="sv">Flera nivåer</span></small></li></ul>
+  <button class="glass" id="all" type="button"><span class="en">Show all 77</span><span class="sv" lang="sv">Visa alla 77</span></button>
+</section>
+
+<section class="wrap">
+  <div class="end">
+    <h2><span class="en">No account, no ads, nothing to buy</span><span class="sv" lang="sv">Inget konto, ingen reklam, inget att köpa</span></h2>
+    <p><span class="en">In English and Swedish. Coming soon to Android and iPhone.</span><span class="sv" lang="sv">På engelska och svenska. Kommer snart till Android och iPhone.</span></p>
   </div>
 </section>
+</main>
 
-<section id="how" class="wrap">
-  <h2><span class="en">How to play</span><span class="sv">Så spelar du</span></h2>
-  <ol class="steps">
-    <li><b>1</b><span class="en">Choose a town and a course. Short, long, easy or very hard.</span><span class="sv">Välj stad och bana. Kort, lång, lätt eller mycket svår.</span></li>
-    <li><b>2</b><span class="en">Open the map, plan the leg, then run. The streets look like the map – if you read it right.</span><span class="sv">Öppna kartan, planera sträckan och spring. Gatorna ser ut som kartan – om du läser rätt.</span></li>
-    <li><b>3</b><span class="en">Punch every control in order. See your splits, your route and where you lost time.</span><span class="sv">Stämpla kontrollerna i ordning. Se dina sträcktider, din väg och var du tappade tid.</span></li>
-  </ol>
-</section>
-
-<section id="get" class="get">
-  <h2><span class="en">No accounts. No ads. No in-app purchases.</span><span class="sv">Inga konton. Ingen reklam. Inga köp i appen.</span></h2>
-  <p><span class="en">In English and Swedish. Coming soon to the App Store.</span><span class="sv">På engelska och svenska. Kommer snart till App Store.</span></p>
-</section>
-
-<footer class="wrap foot">
-  <a href="privacy.html"><span class="en">Privacy policy</span><span class="sv">Integritetspolicy</span></a>
-  <a href="mailto:support@navtorio.com"><span class="en">Contact</span><span class="sv">Kontakt</span></a>
-  <span>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors</span>
+<footer class="wrap">
+  <a href="privacy.html"><span class="en">Privacy policy</span><span class="sv" lang="sv">Integritetspolicy</span></a>
+  <a href="mailto:support@navtorio.com"><span class="en">Contact</span><span class="sv" lang="sv">Kontakt</span></a>
+  <span><span class="en">Map data</span><span class="sv" lang="sv">Kartdata</span> © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a></span>
   <span>© 2026 Navtorio</span>
 </footer>
 
 <script>
-  (function () {
-    var saved = null;
-    try { saved = localStorage.getItem('lang'); } catch (e) {}
-    var lang = saved || ((navigator.language || '').toLowerCase().indexOf('sv') === 0 ? 'sv' : 'en');
-    document.documentElement.lang = lang;
-    document.getElementById('lang').addEventListener('click', function () {
-      lang = lang === 'sv' ? 'en' : 'sv';
-      document.documentElement.lang = lang;
-      try { localStorage.setItem('lang', lang); } catch (e) {}
-    });
-  })();
+(function () {
+  var root = document.documentElement, cards = document.getElementById('cards'), all = document.getElementById('all');
+  var chips = document.querySelectorAll('.chips button');
+  function speak() { // the pictures' descriptions follow the language too
+    var sv = root.lang === 'sv';
+    document.querySelectorAll('[data-sv]').forEach(function (i) { if (!i.dataset.en) i.dataset.en = i.alt; i.alt = sv ? i.dataset.sv : i.dataset.en; });
+    document.querySelectorAll('[data-sv-label]').forEach(function (i) { if (!i.dataset.en) i.dataset.en = i.getAttribute('aria-label'); i.setAttribute('aria-label', sv ? i.dataset.svLabel : i.dataset.en); });
+  }
+  speak();
+  document.getElementById('lang').addEventListener('click', function () {
+    root.lang = root.lang === 'sv' ? 'en' : 'sv'; speak();
+    try { localStorage.setItem('lang', root.lang); } catch (e) {}
+  });
+  chips.forEach(function (b) { b.addEventListener('click', function () {
+    var k = b.dataset.k;
+    chips.forEach(function (c) { c.setAttribute('aria-pressed', c === b); });
+    cards.classList.toggle('short', !k); all.hidden = !!k;
+    cards.querySelectorAll('li').forEach(function (li) { li.hidden = !!k && li.dataset.k !== k; });
+  }); });
+  all.addEventListener('click', function () { cards.classList.remove('short'); all.hidden = true; });
+})();
 </script>
 </body>
 </html>
