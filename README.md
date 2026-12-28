@@ -1,6 +1,6 @@
 # navtorio.com
 
-Static site (no build step): `index.html`, `style.css`, `privacy.html`, `img/`, `favicon.svg`.
+Static site (no build step): `index.html`, `style.css`, `privacy.html`, `support.html`, `img/`, `favicon.svg`.
 English and Swedish on the same page; the button top right switches, the browser language picks the default.
 `CNAME` holds the domain for GitHub Pages — change it if the domain is not navtorio.com.
 

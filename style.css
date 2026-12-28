@@ -99,6 +99,7 @@ footer > * { padding: 10px 0; }
 .text td:first-child { width: 25%; font-weight: 500; }
 @media (max-width: 600px) { .text table, .text tbody, .text tr, .text td { display: block; } .text tr:has(th) { display: none; } .text tr { padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,.16); } .text td { border: 0; padding: 3px 0; } .text td:first-child { width: auto; font-weight: 700; } }
 .text .muted { color: var(--soft); }
+.text .mail { font-size: clamp(21px, 5vw, 30px); font-weight: 700; }
 
 @media (max-width: 1000px) {
   .home { grid-template-columns: 1fr 1fr; }
